@@ -332,6 +332,7 @@
   .focus span{font-size:.8rem;color:var(--teal-deep);background:var(--tint);border:1px solid var(--tint-line);padding:5px 12px;border-radius:20px}
   .badge.jrnl{background:#EAF0F6;color:var(--slate);border:1px solid #CBD9E6}
 
+
   /* contact */
   .contact-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:start}
   .contact-intro h3{font-size:1.2rem;margin:0 0 12px}
@@ -469,9 +470,11 @@
         <p class="tag"><b>Reliable quantum computing</b> · Noise-aware testing · Quantum machine learning</p>
         <p class="avail"><span class="dot"></span>Open to postdoctoral and teaching positions</p>
         <p class="lede">
-          I work on making quantum software reliable: interpretable defect analysis, self-calibrating
-          noise-aware testing evaluated on IBM Quantum hardware, and learning-based error mitigation for
-          quantum machine learning. Senior Research Fellow at <a class="org-link" href="https://nitsri.ac.in/" target="_blank" rel="noopener">NIT Srinagar</a> with over four years of university teaching.
+          I build the tools that make quantum software trustworthy. On today's noisy hardware, quantum
+          programs fail in ways that are hard to see, so I characterize those defects, design tests that
+          calibrate themselves to each machine's noise, and apply learning-based error mitigation to keep
+          quantum machine learning reliable, validated on real IBM Quantum systems. Senior Research Fellow
+          at <a class="org-link" href="https://nitsri.ac.in/" target="_blank" rel="noopener">NIT Srinagar</a> with over four years of university teaching.
         </p>
 
         <div class="links">
@@ -513,20 +516,13 @@
   <div class="wrap">
     <div class="sec-head"><h2>About</h2></div>
     <p class="body">
-      Researcher and educator combining doctoral research in Quantum Software Engineering at the <a class="org-link" href="https://nitsri.ac.in/" target="_blank" rel="noopener">National Institute of
-      Technology Srinagar</a> with over four years of university teaching as an Assistant Professor at the <a class="org-link" href="https://www.kashmiruniversity.net/" target="_blank" rel="noopener">University of Kashmir</a>
-      and <a class="org-link" href="https://www.lpu.in/" target="_blank" rel="noopener">Lovely Professional University</a>. My research focuses on reliable quantum computing, interpretable defect analysis,
-      and noise-aware testing, with recent first-author publications in <i>Automated Software Engineering</i> and
-      <i>Neurocomputing</i>. Contributions span large-scale empirical studies and self-calibrating testing evaluated on IBM
-      Quantum hardware, alongside co-authored work on adaptive error mitigation for quantum machine learning and quantum
-      reinforcement learning.
+      I am a Senior Research Fellow in the Department of Information Technology at the <a class="org-link" href="https://nitsri.ac.in/" target="_blank" rel="noopener">National Institute of Technology Srinagar</a>, completing my Ph.D. in Quantum Software Engineering under Dr. Shabir Ahmad Sofi. My work is driven by one practical question: how do we make the software for noisy quantum computers reliable enough to trust? I pursue it across the engineering lifecycle, from understanding how quantum programs fail, to testing them, to mitigating the errors that remain.
     </p>
     <p class="body" style="margin-top:16px">
-      My teaching and mentorship span undergraduate and postgraduate instruction in software engineering, programming, data
-      structures, algorithms, computer networks, and research methodology. I have guided student research projects and theses,
-      contributed to curriculum development, and mentored student teams, and I continue to support coursework and laboratory
-      instruction at NIT Srinagar. I bring experimental design, statistical analysis, IBM Qiskit, and industry software
-      quality-assurance experience to research, practical instruction, and student supervision.
+      My recent studies form several connected threads. I built the field's first structured taxonomy of quantum software engineering methods and NISQ-era challenges, and a rule-based, interpretable framework for classifying quantum-software defects across ecosystems. I run empirical studies of where quantum software breaks and how its quality evolves across open-source projects. To test NISQ programs where no trustworthy oracle exists, I introduced self-baseline calibration, which replaces fixed correctness thresholds with program- and backend-specific correctness envelopes validated on real IBM Quantum hardware, and I produced the first empirical landscape of noise-awareness in quantum software testing. Most recently, I co-develop learning-based error mitigation (APGEM) for quantum machine learning and reinforcement learning, including variance-aware training for quantum deep Q-networks. This work has led to first-author journal publications in <i>Automated Software Engineering</i> and <i>Neurocomputing</i>, with further studies under review at venues including <i>ACM TOSEM</i>.
+    </p>
+    <p class="body" style="margin-top:16px">
+      I hold an M.Tech. in Computer Science and Technology from the <a class="org-link" href="https://cup.edu.in/" target="_blank" rel="noopener">Central University of Punjab</a> and a B.Tech. in Computer Science and Engineering from the <a class="org-link" href="https://www.kashmiruniversity.net/" target="_blank" rel="noopener">University of Kashmir</a>, both with distinction. Before my doctoral work I spent over four years as an Assistant Professor, and I continue to teach, supervise student research, and mentor teams, bringing industry experience in software development, automation, and quality assurance to everything I build. My broader goal is to turn quantum computing from promising hardware into dependable practice through systematic, empirically grounded engineering.
     </p>
   </div>
 </section>
@@ -536,7 +532,7 @@
   <div class="wrap">
     <div class="sec-head"><h2>Research interests</h2></div>
     <ul class="interests">
-      <li>Reliable quantum computing, Quantum Software Engineering, noise-aware testing and verification.</li>
+      <li>Reliable quantum computing, Quantum Software Engineering, noise-aware testing and verification, and hybrid quantum-HPC execution.</li>
       <li>Quantum machine learning: robustness, reproducibility, and testing of hybrid quantum-classical workflows.</li>
       <li>Empirical evaluation of NISQ software: noise sensitivity, backend-dependent behaviour, and software quality.</li>
       <li>AI/ML for software engineering and software quality: interpretable defect analytics, repository mining, and maintenance.</li>
@@ -611,19 +607,19 @@
       </div>
       <div>
         <h3>QSE methods and NISQ challenges</h3>
-        <p>A synthesis of methods and lifecycle practices across a fragmented research field, organized into a structured taxonomy of NISQ-era challenges around the engineering of quantum software.</p>
+        <p>The field's first structured NISQ-era taxonomy of quantum software engineering methods and lifecycle practices, synthesised across a fragmented research landscape to map the central challenges of engineering quantum software.</p>
       </div>
       <div>
         <h3>Longitudinal quantum-software quality</h3>
-        <p>A large-scale study of verified bug reports from open-source quantum repositories, characterizing bugs and quality attributes over time and extending the work from defect classification to longitudinal quality analysis.</p>
+        <p>The largest cross-ecosystem defect study to date, spanning 32,296 verified bug reports from 123 open-source repositories, quantifying where quantum software breaks, its quality impact, and the measurable return of testing.</p>
       </div>
       <div>
         <h3>Self-calibrating noise-aware testing</h3>
         <p>A methodology that replaces fixed correctness thresholds with program- and backend-specific correctness envelopes derived through self-baseline calibration, evaluated across noise regimes, hardware snapshots, and a live IBM Quantum system.</p>
       </div>
       <div>
-        <h3>Cross-ecosystem bug classification</h3>
-        <p>An extension of Qiskit-focused defect classification across quantum-software ecosystems, examining the transferability of bug categories beyond a single ecosystem.</p>
+        <h3>Noise-awareness landscape analysis</h3>
+        <p>The first empirical landscape analysis of noise-awareness in quantum software testing, mapping how, and how far, current testing practice accounts for hardware noise across the field.</p>
       </div>
       <div>
         <h3>Reliable quantum ML and RL</h3>
@@ -658,7 +654,7 @@
       <li class="acad">
         <span class="yr">2022</span>
         <div class="card">
-          <span class="kind">Academic</span><span class="t">Research Fellow &amp; Teaching Assistant</span>
+          <span class="kind">Academic</span><span class="t">Senior Research Fellow &amp; Teaching Assistant</span>
           <span class="o"><a class="org-link" href="https://nitsri.ac.in/" target="_blank" rel="noopener">Dept. of IT, NIT Srinagar</a></span>
           <span class="w">Oct 2022 – Present</span>
         </div>
@@ -729,7 +725,7 @@
             <span class="role">Ph.D. in Information Technology</span>
             <a class="org org-link" href="https://nitsri.ac.in/" target="_blank" rel="noopener">National Institute of Technology Srinagar</a>
             <span class="when">Oct 2022 – Present</span>
-            <p class="desc"><b>Quantum Software Engineering.</b> Thesis: <i>Quantum Software Engineering: Bridging Theory and Practice</i>. Supervisor: Dr. Shabir Ahmad Sofi. Minimum requirements completed for thesis submission.</p>
+            <p class="desc"><b>Quantum Software Engineering.</b> Thesis: <i>Quantum Software Engineering in the NISQ Era: From Defect Characterization to Noise-Aware Testing</i>. Supervisor: Dr. Shabir Ahmad Sofi. Nearing submission.</p>
           </div>
           <div class="item">
             <span class="role">M.Tech. in Computer Science and Technology</span>
@@ -750,7 +746,7 @@
         <h3 class="colhead">Academic &amp; research</h3>
         <div class="tl">
           <div class="item">
-            <span class="role">Research Fellow &amp; Teaching Assistant</span>
+            <span class="role">Senior Research Fellow &amp; Teaching Assistant</span>
             <a class="org org-link" href="https://nitsri.ac.in/" target="_blank" rel="noopener">Dept. of IT, NIT Srinagar</a>
             <span class="when">Oct 2022 – Present</span>
             <p class="desc">Interpretable bug classification evaluated on 12,910 issues from 36 Qiskit repositories and 4,984 annotated cases; cross-ecosystem classification and a longitudinal analysis of 32,296 verified reports from 123 repositories; a self-calibrating noise-aware testing framework evaluated on IBM Quantum hardware.</p>
@@ -1371,6 +1367,7 @@
       if(!counted) sessionStorage.setItem('vc','1');
     }).catch(function(){ /* service unavailable: leave hidden, no base number is exposed */ });
   })();
+
 </script>
 </body>
 </html>
