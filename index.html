@@ -153,6 +153,13 @@
   .sec-head::after{content:"";flex:1;height:1px;background:var(--hair);align-self:center}
 
   p.body{max-width:var(--measure);text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  .contribs p,.tl .desc,.lead-sub,.contact-intro > p{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+
+  /* see more / see less toggle */
+  .morebtn{margin-top:14px;background:none;border:0;color:var(--teal);font-family:var(--sans);font-size:.9rem;font-weight:600;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:6px}
+  .morebtn:hover{text-decoration:underline}
+  .morebtn::after{content:"\25BE";font-size:.75em;line-height:1}
+  .morebtn[aria-expanded="true"]::after{content:"\25B4"}
   .lead-sub{color:var(--muted);max-width:var(--measure);margin-top:-14px;margin-bottom:26px}
 
   /* organisation links */
@@ -379,7 +386,8 @@
 
   /* print to PDF */
   @media print{
-    .nav,.nav-toggle,.motif,.links,.focus,.form-card,footer,.chips,#Gallery,dialog.lb{display:none !important}
+    .nav,.nav-toggle,.motif,.links,.focus,.form-card,footer,.chips,#Gallery,dialog.lb,.morebtn{display:none !important}
+    .more[hidden]{display:block !important}
     body{font-size:10.5px;color:#000;background:#fff}
     .band,.hero{padding:12px 0;border:none;background:#fff !important}
     .sec-head::after{background:#ccc}
@@ -518,12 +526,15 @@
     <p class="body">
       I am a Senior Research Fellow in the Department of Information Technology at the <a class="org-link" href="https://nitsri.ac.in/" target="_blank" rel="noopener">National Institute of Technology Srinagar</a>, completing my Ph.D. in Quantum Software Engineering under Dr. Shabir Ahmad Sofi. My work is driven by one practical question: how do we make the software for noisy quantum computers reliable enough to trust? I pursue it across the engineering lifecycle, from understanding how quantum programs fail, to testing them, to mitigating the errors that remain.
     </p>
+    <div class="more" id="aboutMore" hidden>
     <p class="body" style="margin-top:16px">
       My recent studies form several connected threads. I built the field's first structured taxonomy of quantum software engineering methods and NISQ-era challenges, and a rule-based, interpretable framework for classifying quantum-software defects across ecosystems. I run empirical studies of where quantum software breaks and how its quality evolves across open-source projects. To test NISQ programs where no trustworthy oracle exists, I introduced self-baseline calibration, which replaces fixed correctness thresholds with program- and backend-specific correctness envelopes validated on real IBM Quantum hardware, and I produced the first empirical landscape of noise-awareness in quantum software testing. Most recently, I co-develop learning-based error mitigation (APGEM) for quantum machine learning and reinforcement learning, including variance-aware training for quantum deep Q-networks. This work has led to first-author journal publications in <i>Automated Software Engineering</i> and <i>Neurocomputing</i>, with further studies under review at venues including <i>ACM TOSEM</i>.
     </p>
     <p class="body" style="margin-top:16px">
       I hold an M.Tech. in Computer Science and Technology from the <a class="org-link" href="https://cup.edu.in/" target="_blank" rel="noopener">Central University of Punjab</a> and a B.Tech. in Computer Science and Engineering from the <a class="org-link" href="https://www.kashmiruniversity.net/" target="_blank" rel="noopener">University of Kashmir</a>, both with distinction. Before my doctoral work I spent over four years as an Assistant Professor, and I continue to teach, supervise student research, and mentor teams, bringing industry experience in software development, automation, and quality assurance to everything I build. My broader goal is to turn quantum computing from promising hardware into dependable practice through systematic, empirically grounded engineering.
     </p>
+    </div>
+    <button type="button" class="morebtn" aria-expanded="false" aria-controls="aboutMore">See more</button>
   </div>
 </section>
 
@@ -1367,6 +1378,18 @@
       if(!counted) sessionStorage.setItem('vc','1');
     }).catch(function(){ /* service unavailable: leave hidden, no base number is exposed */ });
   })();
+
+  // See more / see less toggles (reusable: any .morebtn with aria-controls)
+  document.querySelectorAll('.morebtn[aria-controls]').forEach(function(btn){
+    var tgt = document.getElementById(btn.getAttribute('aria-controls'));
+    if(!tgt) return;
+    btn.addEventListener('click', function(){
+      var opening = tgt.hasAttribute('hidden');
+      if(opening){ tgt.removeAttribute('hidden'); } else { tgt.setAttribute('hidden',''); }
+      btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      btn.firstChild.nodeValue = opening ? 'See less' : 'See more';
+    });
+  });
 
 </script>
 </body>
